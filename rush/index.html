@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>nattharu, résumé</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="board-nav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+        <section id="about" class="about light">
+            <div class="container">
+                <div class="row align-items-center gy-5 gx-lg-5">
+                    <div class="col-md-5">
+                        <div class="slider" role="group" aria-label="Photos of nattharu">
+                            <img class="photo" src="assets/photo-1.jpg" alt="nattharu on a basketball court, holding a ball">
+                            <img class="photo" src="assets/photo-2.jpg" alt="nattharu in a grey hoodie, outside a concrete and wood building" hidden>
+                            <img class="photo" src="assets/photo-3.jpg" alt="nattharu on a lawn in front of a glass building" hidden>
+                            <img class="photo" src="assets/photo-4.jpg" alt="nattharu walking past a building with a tote bag" hidden>
+                            <div class="slider-bar">
+                                <button type="button" id="previous">Previous</button>
+                                <span id="photo-count" aria-live="polite">1 of 4</span>
+                                <button type="button" id="next">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h1>nattharu</h1>
+                        <p class="job">AI student, web builder and designer</p>
+                        <p class="intro">I'm a first-year Artificial Intelligence Technology student at KMITL in Bangkok. I build web apps and small tools that fix everyday annoyances. Before university I repaired hydraulic pumps and worked shop shifts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="part">
+            <div class="container">
+                <h2>Projects</h2>
+
+                <div class="filters" role="group" aria-label="Filter projects by type">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="web" aria-pressed="false">Web</button>
+                    <button type="button" data-filter="video" aria-pressed="false">Video</button>
+                    <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+                </div>
+                <p id="count" class="when" aria-live="polite">Showing 8 of 8 projects</p>
+
+                <div class="two-columns">
+                    <article class="project" data-types="web">
+                        <h3>ToBeIT'70 sponsor portal</h3>
+                        <p class="when">September to November 2026</p>
+                        <p>The web app our KMITL camp used to track sponsors, sponsor levels, logo files and brand rules. Made with React, Tailwind CSS and Firebase.</p>
+                    </article>
+
+                    <article class="project" data-types="web">
+                        <h3>EmbedPass</h3>
+                        <p class="when">December 2026</p>
+                        <p>Draws a student ID barcode as a phone wallpaper, made for our Embedded Systems classes. Written in TypeScript.</p>
+                        <a href="https://github.com/Aleph7/embedpass">EmbedPass on GitHub</a>
+                    </article>
+
+                    <article class="project" data-types="web">
+                        <h3>GambitLab</h3>
+                        <p class="when">December 2026</p>
+                        <p>A chess trainer that works offline. It shows the best move, grades yours and sets practice drills. Written in JavaScript with the Stockfish engine.</p>
+                        <a href="https://github.com/Aleph7/gambitlab">GambitLab on GitHub</a>
+                    </article>
+
+                    <article class="project" data-types="web">
+                        <h3>PartyQueue</h3>
+                        <p class="when">November 2026</p>
+                        <p>A shared jukebox for parties. Guests scan a QR code, add songs from their phones and vote on what plays next. Written in TypeScript.</p>
+                        <a href="https://github.com/Aleph7/partyqueue">PartyQueue on GitHub</a>
+                    </article>
+
+                    <article class="project" data-types="web">
+                        <h3>Calculus 1 exam prep</h3>
+                        <p class="when">November 2026</p>
+                        <p>A practice site in Thai for the Calculus 1 final at KMITL. Written in TypeScript and Python.</p>
+                        <a href="https://github.com/Aleph7/calculus_1_finalprep">Calculus 1 exam prep on GitHub</a>
+                    </article>
+
+                    <article class="project" data-types="web hardware">
+                        <h3>USB NFC bridge</h3>
+                        <p class="when">December 2026, in progress</p>
+                        <p>An Android app that reads NFC cards and sends the result to a dashboard on my Mac over USB. Written in Kotlin, React and TypeScript.</p>
+                    </article>
+
+                    <article class="project" data-types="video">
+                        <h3>JPointMall campaign videos</h3>
+                        <p class="when">October 2026</p>
+                        <p>Vertical promo videos with motion graphics for a university campaign. Made with Remotion and ElevenLabs.</p>
+                    </article>
+
+                    <article class="project" data-types="hardware">
+                        <h3>Speaker battery swap</h3>
+                        <p class="when">March 2026</p>
+                        <p>Replaced the battery pack inside a Marshall Emberton speaker.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="part light">
+            <div class="container">
+                <div class="row gy-5 gx-lg-5">
+                    <div class="col-lg-7">
+                        <h2>Work</h2>
+
+                        <article class="job-entry">
+                            <h3>Freelance content creator</h3>
+                            <p class="when">December 2026 to now</p>
+                            <p>Planning and making 24 social media pieces over three months: Reels, customer reviews and image posts.</p>
+                        </article>
+
+                        <article class="job-entry">
+                            <h3>Sponsor team and runner, ToBeIT'70 Camp</h3>
+                            <p class="when">September to November 2026</p>
+                            <p>Handled sponsorship proposals, worked with partner companies and helped run the event. I also built the sponsor portal.</p>
+                        </article>
+
+                        <article class="job-entry">
+                            <h3>Backstage crew, ITGG at KMITL</h3>
+                            <p class="when">2026</p>
+                            <p>Set up equipment and kept things moving behind the stage.</p>
+                        </article>
+
+                        <article class="job-entry">
+                            <h3>Hydraulic pump mechanic</h3>
+                            <p class="when">Before university</p>
+                            <p>Repaired pumps and motors from combine harvesters.</p>
+                        </article>
+
+                        <article class="job-entry">
+                            <h3>Shop and restaurant staff</h3>
+                            <p class="when">Before university</p>
+                            <p>Worked shifts at 7-Eleven, Suki Teenoi and Momoyo.</p>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <h2>Skills</h2>
+                        <ul class="skills">
+                            <li><strong>Code</strong> HTML, CSS, JavaScript, jQuery, TypeScript, React, Python</li>
+                            <li><strong>Tools</strong> Git, GitHub, Firebase, the terminal</li>
+                            <li><strong>Design</strong> Remotion, Canva, Photopea</li>
+                            <li><strong>Repairs</strong> Hydraulic pumps, audio gear, keyboards</li>
+                            <li><strong>Languages</strong> Thai, English, and beginner Japanese, Mandarin and Teochew</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests" class="part">
+            <div class="container">
+                <h2>Away from code</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Photography</h3>
+                        <p>Vintage-style photos with slow shutter and flash, on Fujifilm and Sony cameras.</p>
+                    </div>
+                    <div>
+                        <h3>Guitar</h3>
+                        <p>Midwest emo and math rock in alternate tunings like FACGCE.</p>
+                    </div>
+                    <div>
+                        <h3>Basketball</h3>
+                        <p>3x3 and 5v5. I'm training my jump until I can dunk.</p>
+                    </div>
+                    <div>
+                        <h3>Chess</h3>
+                        <p>I play online, and I built my own trainer, GambitLab.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact dark">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>The quickest way to reach me is through one of these.</p>
+                <a class="contact-link" href="https://github.com/Aleph7">GitHub</a>
+                <a class="contact-link" href="https://profile.intra.42.fr/users/nattharu">42 intra</a>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
