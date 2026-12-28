@@ -3,196 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>nattharu, résumé</title>
-    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <title>Black holes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="board-nav" aria-label="Page sections">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+    <!-- These stay behind the whole page: the stars, and one black hole.
+         script.js changes the colour and moves the black hole as you scroll. -->
+    <div class="stars" aria-hidden="true"></div>
+    <div class="scene" id="scene">
+        <div class="bent-sky"></div>
+        <canvas id="hole" width="2000" height="2000" role="img" aria-label="A NASA simulation of a black hole: a dark circle with a bright orange disc of gas around it. It turns and moves as you scroll."></canvas>
+    </div>
+    <div class="shade one" aria-hidden="true"></div>
+    <div class="shade two" aria-hidden="true"></div>
+
+    <nav aria-label="Page sections">
+        <a class="home" href="#top">Black holes</a>
+        <a href="#what">What</a>
+        <a href="#size">Size</a>
+        <a href="#time">Time</a>
+        <a href="#pictures">Pictures</a>
+        <a href="#inside">Inside</a>
     </nav>
 
+    <!-- Tall block: its .stage stays on screen while you scroll through it. -->
+    <header class="pin" id="top">
+        <div class="stage">
+            <div class="title">
+                <h1>Black holes</h1>
+                <p>Places where gravity is so strong that not even light can get out.</p>
+            </div>
+            <p class="caption">The arch is the back of the disc. Gravity bends its light up and over the top.</p>
+            <p class="caption">From above, it is a ring of hot gas around a place you can never look into.</p>
+        </div>
+    </header>
+
     <main>
-        <section id="about" class="about light">
-            <div class="container">
-                <div class="row align-items-center gy-5 gx-lg-5">
-                    <div class="col-md-5">
-                        <div class="slider" role="group" aria-label="Photos of nattharu">
-                            <img class="photo" src="assets/photo-1.jpg" alt="nattharu on a basketball court, holding a ball">
-                            <img class="photo" src="assets/photo-2.jpg" alt="nattharu in a grey hoodie, outside a concrete and wood building" hidden>
-                            <img class="photo" src="assets/photo-3.jpg" alt="nattharu on a lawn in front of a glass building" hidden>
-                            <img class="photo" src="assets/photo-4.jpg" alt="nattharu walking past a building with a tote bag" hidden>
-                            <div class="slider-bar">
-                                <button type="button" id="previous">Previous</button>
-                                <span id="photo-count" aria-live="polite">1 of 4</span>
-                                <button type="button" id="next">Next</button>
-                            </div>
+        <section id="what">
+            <div class="intro">
+                <h2>What is it?</h2>
+                <p>A huge amount of matter packed into a tiny space. Many black holes form when a giant star runs out of fuel and collapses.</p>
+            </div>
+
+            <div class="pin" id="parts">
+                <div class="stage">
+                    <div class="still">
+                        <img src="assets/parts.jpg" width="2000" height="889" alt="The simulated black hole seen from the side">
+                    </div>
+                    <ol>
+                        <li><strong>The shadow</strong><p>The dark middle. Inside it is the event horizon, the point of no return. Whatever crosses it never comes back.</p></li>
+                        <li><strong>The disc</strong><p>Hot gas that circles the hole before it falls in. The black hole is dark, but this glows.</p></li>
+                        <li><strong>The far side</strong><p>The back of the disc. Its light is bent over the top, so you can see behind the hole.</p></li>
+                        <li><strong>The underside</strong><p>The bottom of the disc, also bent into view.</p></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="size">
+            <div class="pin" id="scale">
+                <div class="stage size-layout">
+                    <div class="size-text">
+                        <h2>How big?</h2>
+                        <p>Anything can become a black hole if you squash it small enough. Pick one to see how wide its event horizon would be.</p>
+
+                        <div class="choices" role="group" aria-label="Choose what to measure">
+                            <button type="button" aria-pressed="true" data-suns="0.000003" data-compare="Earth would have to be squashed to the size of a marble.">Earth</button>
+                            <button type="button" aria-pressed="false" data-suns="1" data-compare="You could walk from one side of it to the other in a little over an hour.">The Sun</button>
+                            <button type="button" aria-pressed="false" data-suns="21" data-compare="A real black hole in our galaxy. It is a bit wider than the distance from Bangkok to Pattaya.">Cygnus X-1</button>
+                            <button type="button" aria-pressed="false" data-suns="4000000" data-compare="The black hole in the middle of our galaxy. It would fit inside the orbit of Mercury.">Sagittarius A*</button>
+                            <button type="button" aria-pressed="false" data-suns="6500000000" data-compare="The first black hole ever pictured. It is about four times as wide as the orbit of Neptune.">M87*</button>
                         </div>
                     </div>
-                    <div class="col-md-7">
-                        <h1>nattharu</h1>
-                        <p class="job">AI student, web builder and designer</p>
-                        <p class="intro">I'm a first-year Artificial Intelligence Technology student at KMITL in Bangkok. I build web apps and small tools that fix everyday annoyances. Before university I repaired hydraulic pumps and worked shop shifts.</p>
+
+                    <div class="horizon" aria-live="polite">
+                        <p id="width">1.8 cm</p>
+                        <p id="compare">Earth would have to be squashed to the size of a marble.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="part">
-            <div class="container">
-                <h2>Projects</h2>
-
-                <div class="filters" role="group" aria-label="Filter projects by type">
-                    <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="web" aria-pressed="false">Web</button>
-                    <button type="button" data-filter="video" aria-pressed="false">Video</button>
-                    <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
-                </div>
-                <p id="count" class="when" aria-live="polite">Showing 8 of 8 projects</p>
-
-                <div class="two-columns">
-                    <article class="project" data-types="web">
-                        <h3>ToBeIT'70 sponsor portal</h3>
-                        <p class="when">September to November 2026</p>
-                        <p>The web app our KMITL camp used to track sponsors, sponsor levels, logo files and brand rules. Made with React, Tailwind CSS and Firebase.</p>
-                    </article>
-
-                    <article class="project" data-types="web">
-                        <h3>EmbedPass</h3>
-                        <p class="when">December 2026</p>
-                        <p>Draws a student ID barcode as a phone wallpaper, made for our Embedded Systems classes. Written in TypeScript.</p>
-                        <a href="https://github.com/Aleph7/embedpass">EmbedPass on GitHub</a>
-                    </article>
-
-                    <article class="project" data-types="web">
-                        <h3>GambitLab</h3>
-                        <p class="when">December 2026</p>
-                        <p>A chess trainer that works offline. It shows the best move, grades yours and sets practice drills. Written in JavaScript with the Stockfish engine.</p>
-                        <a href="https://github.com/Aleph7/gambitlab">GambitLab on GitHub</a>
-                    </article>
-
-                    <article class="project" data-types="web">
-                        <h3>PartyQueue</h3>
-                        <p class="when">November 2026</p>
-                        <p>A shared jukebox for parties. Guests scan a QR code, add songs from their phones and vote on what plays next. Written in TypeScript.</p>
-                        <a href="https://github.com/Aleph7/partyqueue">PartyQueue on GitHub</a>
-                    </article>
-
-                    <article class="project" data-types="web">
-                        <h3>Calculus 1 exam prep</h3>
-                        <p class="when">November 2026</p>
-                        <p>A practice site in Thai for the Calculus 1 final at KMITL. Written in TypeScript and Python.</p>
-                        <a href="https://github.com/Aleph7/calculus_1_finalprep">Calculus 1 exam prep on GitHub</a>
-                    </article>
-
-                    <article class="project" data-types="web hardware">
-                        <h3>USB NFC bridge</h3>
-                        <p class="when">December 2026, in progress</p>
-                        <p>An Android app that reads NFC cards and sends the result to a dashboard on my Mac over USB. Written in Kotlin, React and TypeScript.</p>
-                    </article>
-
-                    <article class="project" data-types="video">
-                        <h3>JPointMall campaign videos</h3>
-                        <p class="when">October 2026</p>
-                        <p>Vertical promo videos with motion graphics for a university campaign. Made with Remotion and ElevenLabs.</p>
-                    </article>
-
-                    <article class="project" data-types="hardware">
-                        <h3>Speaker battery swap</h3>
-                        <p class="when">March 2026</p>
-                        <p>Replaced the battery pack inside a Marshall Emberton speaker.</p>
-                    </article>
-                </div>
+        <section id="time">
+            <div class="intro">
+                <h2>Slow time</h2>
+                <p>Gravity slows time down. Imagine a spaceship strong enough to hover near a black hole for one hour. Move it closer and watch the clock on Earth.</p>
             </div>
-        </section>
 
-        <section id="work" class="part light">
-            <div class="container">
-                <div class="row gy-5 gx-lg-5">
-                    <div class="col-lg-7">
-                        <h2>Work</h2>
-
-                        <article class="job-entry">
-                            <h3>Freelance content creator</h3>
-                            <p class="when">December 2026 to now</p>
-                            <p>Planning and making 24 social media pieces over three months: Reels, customer reviews and image posts.</p>
-                        </article>
-
-                        <article class="job-entry">
-                            <h3>Sponsor team and runner, ToBeIT'70 Camp</h3>
-                            <p class="when">September to November 2026</p>
-                            <p>Handled sponsorship proposals, worked with partner companies and helped run the event. I also built the sponsor portal.</p>
-                        </article>
-
-                        <article class="job-entry">
-                            <h3>Backstage crew, ITGG at KMITL</h3>
-                            <p class="when">2026</p>
-                            <p>Set up equipment and kept things moving behind the stage.</p>
-                        </article>
-
-                        <article class="job-entry">
-                            <h3>Hydraulic pump mechanic</h3>
-                            <p class="when">Before university</p>
-                            <p>Repaired pumps and motors from combine harvesters.</p>
-                        </article>
-
-                        <article class="job-entry">
-                            <h3>Shop and restaurant staff</h3>
-                            <p class="when">Before university</p>
-                            <p>Worked shifts at 7-Eleven, Suki Teenoi and Momoyo.</p>
-                        </article>
+            <div class="pin" id="trip">
+                <div class="stage">
+                    <div class="space" aria-hidden="true">
+                        <div class="half-hole"></div>
+                        <!-- A drawing of SpaceX's Starship: engines on the left, nose on the right -->
+                        <svg class="ship" id="ship" viewBox="0 0 200 80">
+                            <defs>
+                                <!-- Round steel: bright line near the top, dark edges -->
+                                <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#5d646e"/>
+                                    <stop offset="0.22" stop-color="#f4f6f9"/>
+                                    <stop offset="0.45" stop-color="#a4abb5"/>
+                                    <stop offset="0.7" stop-color="#4a505a"/>
+                                    <stop offset="1" stop-color="#1a1d22"/>
+                                </linearGradient>
+                                <linearGradient id="tiles" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#2d3138"/>
+                                    <stop offset="1" stop-color="#08090b"/>
+                                </linearGradient>
+                                <!-- Light from the disc, strongest on the side facing the black hole -->
+                                <linearGradient id="warm" gradientUnits="userSpaceOnUse" x1="66" y1="0" x2="185" y2="0">
+                                    <stop class="glow" offset="0" stop-opacity="1"/>
+                                    <stop class="glow" offset="1" stop-opacity="0"/>
+                                </linearGradient>
+                                <radialGradient id="fire" cx="1" cy="0.5" r="1">
+                                    <stop offset="0" stop-color="white"/>
+                                    <stop offset="0.25" stop-color="#cfe4ff" stop-opacity="0.9"/>
+                                    <stop offset="1" stop-color="#6ea8ff" stop-opacity="0"/>
+                                </radialGradient>
+                                <path id="body" d="M74 27 H148 C170 27 188 33 196 40 C188 47 170 53 148 53 H74 Z"/>
+                                <path id="top-flaps" d="M76 28 V13 Q76 11 78 11 H86 L103 28 Z M151 28 L154 18 Q155 16 157 16 H162 L175 31 Z"/>
+                                <path id="low-flaps" d="M76 52 V67 Q76 69 78 69 H86 L103 52 Z M151 52 L154 62 Q155 64 157 64 H162 L175 49 Z"/>
+                                <path id="engines" d="M74 29 L67 27.5 V35.5 L74 34 Z M74 37.5 L66 36 V44 L74 42.5 Z M74 46 L67 44.5 V52.5 L74 51 Z"/>
+                            </defs>
+                            <path class="flame" fill="url(#fire)" d="M70 28 C48 27 20 34 0 40 C20 46 48 53 70 52 Z"/>
+                            <use href="#engines" fill="#59606b"/>
+                            <use href="#top-flaps" fill="url(#steel)"/>
+                            <use href="#low-flaps" fill="url(#tiles)"/>
+                            <use href="#body" fill="url(#steel)"/>
+                            <path class="seams" d="M84 27 V46 M94 27 V46 M104 27 V46 M114 27 V46 M124 27 V46 M134 27 V46 M144 27 V46 M154 27.5 V46"/>
+                            <path fill="url(#tiles)" d="M74 44 H146 C166 44 184 43 196 40 C188 47 170 53 148 53 H74 Z"/>
+                            <path class="windows" d="M160 35 h2.5 v2.5 h-2.5 Z M165 35 h2.5 v2.5 h-2.5 Z M170 35.5 h2.5 v2.5 h-2.5 Z M175 36 h2.5 v2.200 h-2.5 Z"/>
+                            <g class="lit" fill="url(#warm)">
+                                <use href="#engines"/>
+                                <use href="#top-flaps"/>
+                                <use href="#body"/>
+                            </g>
+                        </svg>
                     </div>
 
-                    <div class="col-lg-5">
-                        <h2>Skills</h2>
-                        <ul class="skills">
-                            <li><strong>Code</strong> HTML, CSS, JavaScript, jQuery, TypeScript, React, Python</li>
-                            <li><strong>Tools</strong> Git, GitHub, Firebase, the terminal</li>
-                            <li><strong>Design</strong> Remotion, Canva, Photopea</li>
-                            <li><strong>Repairs</strong> Hydraulic pumps, audio gear, keyboards</li>
-                            <li><strong>Languages</strong> Thai, English, and beginner Japanese, Mandarin and Teochew</li>
-                        </ul>
+                    <div class="controls">
+                        <div class="slider">
+                            <label for="distance">Distance from the black hole</label>
+                            <input type="range" id="distance" min="1.01" max="5" step="0.01" value="5">
+                            <div class="range-ends" aria-hidden="true">
+                                <span>Almost touching</span>
+                                <span>Further away</span>
+                            </div>
+                        </div>
+                        <p class="clock">On the ship <strong>1 h</strong></p>
+                        <p class="clock">On Earth <strong id="earth-time">1 h 7 min</strong></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="interests" class="part">
-            <div class="container">
-                <h2>Away from code</h2>
-                <div class="two-columns">
-                    <div>
-                        <h3>Photography</h3>
-                        <p>Vintage-style photos with slow shutter and flash, on Fujifilm and Sony cameras.</p>
-                    </div>
-                    <div>
-                        <h3>Guitar</h3>
-                        <p>Midwest emo and math rock in alternate tunings like FACGCE.</p>
-                    </div>
-                    <div>
-                        <h3>Basketball</h3>
-                        <p>3x3 and 5v5. I'm training my jump until I can dunk.</p>
-                    </div>
-                    <div>
-                        <h3>Chess</h3>
-                        <p>I play online, and I built my own trainer, GambitLab.</p>
-                    </div>
-                </div>
+        <section id="pictures">
+            <div class="intro">
+                <h2>Real and drawn</h2>
+                <p>Telescopes have made close-up pictures of two black holes. For the others, artists draw what scientists have measured.</p>
+            </div>
+
+            <div class="gallery">
+                <h3>Made from telescope data</h3>
+                <figure class="big">
+                    <div class="frame"><img src="assets/m87.jpg" width="1200" height="900" loading="lazy" alt="A blurry orange ring around a dark centre"></div>
+                    <figcaption><strong>M87*, 2019</strong> The first picture of a black hole. It is about 55 million light-years away. <small>EHT Collaboration</small></figcaption>
+                </figure>
+                <figure class="small">
+                    <div class="frame"><img src="assets/sagittarius-a.jpg" width="1200" height="900" loading="lazy" alt="A blurry orange ring with three bright spots"></div>
+                    <figcaption><strong>Sagittarius A*, 2022</strong> The black hole at the centre of our own galaxy. <small>EHT Collaboration</small></figcaption>
+                </figure>
+                <figure class="wide">
+                    <div class="frame"><img src="assets/centaurus-a.jpg" width="1268" height="838" loading="lazy" alt="A bright galaxy with orange and blue clouds shooting out of both sides"></div>
+                    <figcaption><strong>Centaurus A</strong> A galaxy whose black hole shoots out two huge jets. <small>ESO/WFI; MPIfR/ESO/APEX/A. Weiss et al.; NASA/CXC/CfA/R. Kraft et al.</small></figcaption>
+                </figure>
+
+                <h3>Drawn by artists</h3>
+                <figure class="wide">
+                    <div class="frame"><img src="assets/star-torn-apart.jpg" width="1920" height="1080" loading="lazy" alt="A red spiral of gas around a small dark hole"></div>
+                    <figcaption><strong>A star torn apart</strong> The long red stream used to be part of a star. <small>NASA/JPL-Caltech</small></figcaption>
+                </figure>
+                <figure class="small">
+                    <div class="frame"><img src="assets/stealing-gas.jpg" width="1200" height="900" loading="lazy" alt="A glowing disc with a purple beam shooting out of its centre"></div>
+                    <figcaption><strong>A jet switching on</strong> Hot gas leaves the disc and shoots into space. <small>NASA/JPL-Caltech</small></figcaption>
+                </figure>
+                <figure class="big">
+                    <div class="frame"><img src="assets/jet.jpg" width="1200" height="900" loading="lazy" alt="Golden gas curling into a dark point, with a wide beam coming out"></div>
+                    <figcaption><strong>Too close</strong> A star came too near, and the black hole answered with a jet. <small>NRAO/AUI/NSF/NASA</small></figcaption>
+                </figure>
             </div>
         </section>
 
-        <section id="contact" class="contact dark">
-            <div class="container">
-                <h2>Contact</h2>
-                <p>The quickest way to reach me is through one of these.</p>
-                <a class="contact-link" href="https://github.com/Aleph7">GitHub</a>
-                <a class="contact-link" href="https://profile.intra.42.fr/users/nattharu">42 intra</a>
+        <div class="pin" id="fall">
+            <div class="stage">
+                <img class="still" src="assets/above.jpg" width="2400" height="2400" alt="The simulated black hole seen from straight above">
+                <p id="fall-text">Now fall in</p>
+            </div>
+        </div>
+
+        <section id="inside">
+            <h2>Inside</h2>
+            <div class="ending">
+                <p class="first">Nobody knows what is in there. No signal can get out to tell us.</p>
+                <p>Falling in feet first, your feet would be pulled harder than your head, and you would be stretched long and thin. Scientists really do call this spaghettification. It is happening to the headings on this page.</p>
+                <p>The light on this page also got redder on the way down. Light climbing away from a black hole gets stretched too. It turns redder and redder until nobody can see it.</p>
             </div>
         </section>
     </main>
+
+    <footer>
+        <p>Black hole simulation: NASA's Goddard Space Flight Center/Jeremy Schnittman. The stars are made by a computer. The ship is a drawing of SpaceX's Starship. Sizes and times are for a black hole that is not spinning.</p>
+        <p>Read more: <a href="https://science.nasa.gov/universe/black-holes/">NASA on black holes</a>, <a href="https://www.eso.org/public/images/eso1907a/">the M87* picture</a>, <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">the Sagittarius A* picture</a></p>
+        <p>Made by nattharu for the 42 Bangkok Discovery Piscine.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
